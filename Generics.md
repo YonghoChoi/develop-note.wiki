@@ -1,5 +1,3 @@
-# Generics
-
 * Generic class에서 Generic type을 사용하는 메소드는 static으로 선언할 수 없다.
 
   * Generic은 class가 인스턴스로 될 때 적용이 되는데 static의 경우에는 인스턴스를 만들지 않고 사용하기 때문에 타입을 알 수가 없기 때문이다.
