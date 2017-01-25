@@ -1,5 +1,10 @@
 ## character set 확인
 
+* mysql 확인
+```sql
+show variables like 'char%';
+```
+
 * 데이터베이스 확인
 ```sql
 SELECT default_character_set_name FROM information_schema.SCHEMATA S 
