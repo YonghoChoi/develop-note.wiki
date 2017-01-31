@@ -177,3 +177,14 @@ filter{
            "time_slot" => "2014-10-22T15:00:00.000Z"
 }
 ```
+
+* 이제 ouput을 콘솔이 아닌 elasticsearch로 전달하여 데이터를 저장할 수 있도록 변경한다.
+```
+output {
+  elasticsearch {
+    hosts => ["192.168.0.201:9200"]
+    index => "seoul-metro-2014"
+    document_type => "seoul-metro"
+  }
+}
+```
