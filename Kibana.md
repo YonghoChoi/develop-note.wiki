@@ -12,3 +12,8 @@ server.host = "0.0.0.0"
 $ ps -ef | grep '.*node/bin/node.*src/cli'
 ```
 
+## 인덱스 패턴 설정 중 time-field name 드롭다운 메뉴가 비어있는 경우
+
+1. Settings → Advanced.
+2. metaFields 에서 수정 버튼을 눌러 "_timestamp"를 추가한 후 저장.
+3. 다시 인덱스 패턴 설정 페이즈로 이동해보면 time-field 드롭다운 메뉴에 _timestamp가 추가되어있다.
