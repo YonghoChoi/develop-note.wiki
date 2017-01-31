@@ -216,24 +216,23 @@ compile 'net.logstash.logback:logstash-logback-encoder:4.8'
 
 * logback.xml에 appender와 logger 추가
 ```xml
-    <appender name="LogstashAppender" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
-        <remoteHost>192.168.0.201</remoteHost>
-        <port>5000</port>
+<appender name="LogstashAppender" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+    <remoteHost>127.0.0.1</remoteHost>
+    <port>5000</port>
 
-        <!-- encoder is required -->
-        <encoder class="net.logstash.logback.encoder.LogstashEncoder" />
-    </appender>
+    <!-- encoder is required -->
+    <encoder class="net.logstash.logback.encoder.LogstashEncoder" />
+</appender>
 
-    <logger name="LOGSTASH" level="info" additivity="false">
-        <appender-ref ref="LogstashAppender"/>
-    </logger>
-
-    <root level="debug">
-        <appender-ref ref="STDOUT"/>
-        <appender-ref ref="DEBUG"/>
-        <appender-ref ref="ERROR"/>
-        <appender-ref ref="LogstashAppender"/>
-    </root>
+<logger name="LOGSTASH" level="info" additivity="false">
+    <appender-ref ref="LogstashAppender"/>
+</logger>
+<root level="debug">
+    <appender-ref ref="STDOUT"/>
+    <appender-ref ref="DEBUG"/>
+    <appender-ref ref="ERROR"/>
+    <appender-ref ref="LogstashAppender"/>
+</root>
 ```
 
 * 서버 코드 상의 Logger 초기화 부분 수정
