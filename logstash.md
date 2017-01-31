@@ -3,9 +3,135 @@
 * filebeats는 file에 저장된 로그 데이터를 실시간으로 수집하여 logstash로 전달한다.
   * 파일이 추가되거나 변경되면 실시간으로 logstash에 반영한다.
 * filebeat.yml 설정
-  * 기본 설정으로 elasticsearch에 데이터를 바로 전달하게 되어 있는데 이를 logstash로 변경하기 위해 filebeat.yml 파일을 수정해야 한다.
-  * 
+  * 기본적으로 설정되어 있는 elastic 부분을 모두 주석 처리하고 logstash를 활성화 시킨다.
+```
+#-------------------------- Elasticsearch output ------------------------------
+#output.elasticsearch:
+  # Array of hosts to connect to.
+  #hosts: ["localhost:9200"]
+
+  # Optional protocol and basic auth credentials.
+  #protocol: "https"
+  #username: "elastic"
+  #password: "changeme"
+
+#----------------------------- Logstash output --------------------------------
+output.logstash:
+  # The Logstash hosts
+  hosts: ["localhost:5044"]
+
+  # Optional SSL. By default is off.
+  # List of root certificates for HTTPS server verifications
+  #ssl.certificate_authorities: ["/etc/pki/root/ca.pem"]
+
+  # Certificate for SSL client authentication
+  #ssl.certificate: "/etc/pki/client/cert.pem"
+
+  # Client Certificate Key
+  #ssl.key: "/etc/pki/client/cert.key"
+```
+  * 읽어들일 파일이 있는 위치를 지정한다.
+```
+paths:
+    - /home/yongho/test/*.log
+```
+
 * 실행
 ```
 $ ./filebeat -e -c filebeat.yml
+```
+
+## logstash로의 input/output
+
+### input은 filebeats로 부터, 출력은 콘솔 창에.
+
+```
+input {
+  beats {
+    port => 5044
+  }
+}
+
+output {
+  stdout {
+  }
+}
+```
+
+* 위와 같이 설정 후 logstash를 구동 시키면 filebeats가 동작중 일 경우 데이터를 전달받아 지정된 output인 stdout(콘솔)으로 출력된다.
+* 출력되는 형식을 보기 좋게 하기 위해 output 설정을 변경한다.
+```
+output {
+  stdout {
+    codec => rubydebug
+  }
+}
+```
+
+* 출력 결과
+```
+{
+    "@timestamp" => 2017-01-31T05:13:44.504Z,
+        "offset" => 354,
+      "@version" => "1",
+    "input_type" => "log",
+          "beat" => {
+        "hostname" => "hiveDev2",
+            "name" => "hiveDev2",
+         "version" => "5.1.2"
+    },
+          "host" => "hiveDev2",
+        "source" => "/home/hive/RnD/elastic-demo/data/test.log",
+       "message" => "{\"time_slot\":\"2014-08-10T14:00:00.000Z\",\"line_num\":\"4호선\",\"line_num_en\":\"Line 4\",\"station_name\":\"남태령\",\"station_name_kr\":\"남태령\",\"station_name_en\":\"Namtaeryeong\",\"station_name_chc\":\"南泰嶺\",\"station_name_ch\":\"南泰岭\",\"station_name_jp\":\"ナムテリョン\",\"station_geo\":{\"lat\":37.463873,\"lon\":126.989134},\"people_in\":2,\"people_out\":22}",
+          "type" => "log",
+          "tags" => [
+        [0] "beats_input_codec_plain_applied"
+    ]
+}
+```
+
+* 하지만 입력받은 data가 json 스트링으로 보여지기 때문에 이를 key-value로 보기 위해서는 input 형식이 json 타입이라는 것을 명시해주어야 한다.
+```
+input {
+  beats {
+    codec => json
+    port => 5044
+  }
+}
+```
+
+* 출력 결과
+```
+{
+        "station_name" => "서울역",
+     "station_name_kr" => "서울역",
+              "offset" => 349,
+            "line_num" => "1호선",
+     "station_name_en" => "Seoul Station",
+          "input_type" => "log",
+         "station_geo" => {
+        "lon" => 126.972559,
+        "lat" => 37.554648
+    },
+              "source" => "/home/hive/RnD/elastic-demo/data/test.log",
+                "type" => "log",
+           "people_in" => 2870,
+         "line_num_en" => "Line 1",
+                "tags" => [
+        [0] "beats_input_codec_json_applied"
+    ],
+          "@timestamp" => 2017-01-31T05:26:16.438Z,
+            "@version" => "1",
+                "beat" => {
+        "hostname" => "hiveDev2",
+            "name" => "hiveDev2",
+         "version" => "5.1.2"
+    },
+                "host" => "hiveDev2",
+    "station_name_chc" => "-",
+     "station_name_ch" => "首尔站",
+     "station_name_jp" => "ソウルヨク",
+          "people_out" => 1798,
+           "time_slot" => "2014-09-19T14:00:00.000Z"
+}
 ```
