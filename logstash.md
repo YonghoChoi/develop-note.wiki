@@ -135,3 +135,45 @@ input {
            "time_slot" => "2014-09-19T14:00:00.000Z"
 }
 ```
+
+* key-value 내용들을 보면 @version과 같은 사용하지 않는 불필요한 값들이 존재한다. 설정을 통해 이러한 값들을 제외시킬 수 있다.
+```
+filter{
+  mutate {
+    remove_field => [ "@version", "@timestamp", "host", "path" ]
+  }
+}
+```
+
+* 결과
+```
+{
+        "station_name" => "동작",
+     "station_name_kr" => "동작(현충원)",
+              "offset" => 1095,
+            "line_num" => "4호선",
+     "station_name_en" => "Dongjak (Seoul National Cemetery)",
+          "input_type" => "log",
+         "station_geo" => {
+        "lon" => 126.979306,
+        "lat" => 37.502971
+    },
+              "source" => "/home/hive/RnD/elastic-demo/data/test.log",
+                "type" => "log",
+           "people_in" => 3,
+         "line_num_en" => "Line 4",
+                "tags" => [
+        [0] "beats_input_codec_json_applied"
+    ],
+                "beat" => {
+        "hostname" => "hiveDev2",
+            "name" => "hiveDev2",
+         "version" => "5.1.2"
+    },
+    "station_name_chc" => "銅雀（顯忠院）",
+     "station_name_ch" => "铜雀(显忠院)",
+     "station_name_jp" => "トンジャク",
+          "people_out" => 41,
+           "time_slot" => "2014-10-22T15:00:00.000Z"
+}
+```
