@@ -188,3 +188,55 @@ output {
   }
 }
 ```
+
+## logback을 사용하여 logstash로 로그 전송
+
+* logstash.conf 설정
+```
+input {
+  tcp {
+    port => 5000
+    codec => json
+  }
+}
+
+output {
+  stdout{
+    codec => rubydebug
+  }
+}
+```
+  * input은 서버로부터 log를 전달받음.(5000 포트로 리스닝)
+  * 출력은 테스트용이므로 콘솔 출력
+
+* build.gradle 의존성 추가
+```
+compile 'net.logstash.logback:logstash-logback-encoder:4.8'
+```
+
+* logback.xml에 appender와 logger 추가
+```xml
+    <appender name="LogstashAppender" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+        <remoteHost>192.168.0.201</remoteHost>
+        <port>5000</port>
+
+        <!-- encoder is required -->
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder" />
+    </appender>
+
+    <logger name="LOGSTASH" level="info" additivity="false">
+        <appender-ref ref="LogstashAppender"/>
+    </logger>
+
+    <root level="debug">
+        <appender-ref ref="STDOUT"/>
+        <appender-ref ref="DEBUG"/>
+        <appender-ref ref="ERROR"/>
+        <appender-ref ref="LogstashAppender"/>
+    </root>
+```
+
+* 서버 코드 상의 Logger 초기화 부분 수정
+```
+public final static Logger l = (Logger)LoggerFactory.getLogger("LOGSTASH");
+```
