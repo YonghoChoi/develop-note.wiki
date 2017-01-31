@@ -193,7 +193,7 @@ output {
 
 * logstash.conf 설정
 ```
-input {
+input {  # input은 서버로부터 log를 전달받음.(5000 포트로 리스닝)
   tcp {
     port => 5000
     codec => json
@@ -201,13 +201,11 @@ input {
 }
 
 output {
-  stdout{
+  stdout{  # 테스트용으로 콘솔 출력
     codec => rubydebug
   }
 }
 ```
-  * input은 서버로부터 log를 전달받음.(5000 포트로 리스닝)
-  * 출력은 테스트용이므로 콘솔 출력
 
 * build.gradle 의존성 추가
 ```
