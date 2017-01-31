@@ -182,7 +182,7 @@ filter{
 ```
 output {
   elasticsearch {
-    hosts => ["192.168.0.201:9200"]
+    hosts => ["127.0.0.1:9200"]
     index => "seoul-metro-2014"
     document_type => "seoul-metro"
   }
