@@ -64,7 +64,7 @@ java -jar start.jar
 
 $SOLR_INSTALL/은 Windows에서 C:\solr-4.7.0\과 같이 Solr 압축 파일의 압축을 푼 디렉토리를 나타내는 데 사용하는 별칭입니다. 위 명령은 Solr을 시작하는 것이 전부입니다.
 
-![](Desktop/chap2_1.png)
+![](https://github.com/YonghoChoi/develope-note/raw/master/images/solr_in_action/chap2_1.png)
 
 초기화하는 동안 콘솔에 인쇄 된 일부 로그 메시지가 표시됩니다. 모두 정상적으로 작동하면 아래 또는 근처에 다음과 같은 로그 메시지가 표시됩니다.
 
@@ -76,11 +76,11 @@ $SOLR_INSTALL/은 Windows에서 C:\solr-4.7.0\과 같이 Solr 압축 파일의 �
 **어떻게 된 일 일까요?**
 뭔가 쉽게 이루어져서 어떤것이 수행되었는지 궁금할 것입니다. 컴퓨터에는 실행중인 Solr 4.7 버전이 있을 것입니다. 웹 브라우저에서 http://localhost:8983/solr의 Solr 관리 페이지에 접속하여 Solr가 올바르게 시작되었는지 확인할 수 있습니다. 그림 2.2는 Solr 관리 콘솔의 스크린 샷입니다. 잠시 시간을 내어 콘솔의 레이아웃 및 탐색 도구를 숙지하십시오.
 
-![](Desktop/chap2_2.png)
+![](https://github.com/YonghoChoi/develope-note/raw/master/images/solr_in_action/chap2_2.png)
 
 그 뒤에서도 start.jar는 포트 8983에서 수신 대기중인 Jetty라는 Java 웹 서버를 시작했습니다. Solr은 Jetty에서 실행되는 웹 응용 프로그램입니다. 그림 2.3은 현재 컴퓨터에서 실행중인 것을 보여줍니다.
 
-![](Desktop/chap2_3.png)
+![](https://github.com/YonghoChoi/develope-note/raw/master/images/solr_in_action/chap2_3.png)
 
 
 
@@ -115,7 +115,7 @@ Solr home은 하나 이상의 코어를 캡슐화하는 디렉토리 구조로, 
 
 예제 디렉토리에는 고급 기능을 탐색 할 수 있는 두 개의 다른 Solr 홈 디렉토리가 있습니다. 특히 example/example-DIH/ 디렉토리는 Solr의 DIH 기능을 학습하기위한 Solr 코어를 제공합니다. 또한 example/multicore/ 디렉토리는 다중 코어 구성의 예를 제공합니다. 이 기능에 대한 자세한 내용은이 책의 뒷부분에서 설명합니다. 지금은 색인에 문서를 추가하여 간단한 예제를 계속 진행할 것입니다. 2.2 절의 예제를 통해 작업해야합니다.
 
-![](Desktop/chap2_4.png)
+![](https://github.com/YonghoChoi/develope-note/raw/master/images/solr_in_action/chap2_4.png)
 
 
 
@@ -168,12 +168,12 @@ post.jar 파일은 HTTP POST를 사용하여 XML 문서를 Solr에 보냅니다.
 
 이미 Solr의 쿼리 폼을 사용하여 모든 document 찾기 쿼리를 실행했습니다. Solr가 지원하는 쿼리 폼에 대한 이해를 얻으려면이 폼의 다른 기능들을 살펴보십시오. 그림 2.6은이 폼의 주요 부분에 대한 몇 가지 주석을 제공합니다. 잠시 시간을 내어 다이어그램의 각 주석을 읽어보십시오.
 
-![](Desktop/chap2_5.png)
+![](https://github.com/YonghoChoi/develope-note/raw/master/images/solr_in_action/chap2_5.png)
 
 그림 2.6에서는 2.1.4 절에서 추가 한 예제 document 두 개를 반환하는 쿼리를 작성합니다. 폼을 채우고 자신의 환경에서 쿼리를 실행하십시오. Solr가 반환 한 두 개의 document가 의미가 있습니까? 표 2.1은 이 예제에서 사용하는 폼 필드의 개요를 제공합니다.
 1 장 (1.2.3 절)에서 설명한 것처럼, 질의 처리와 같은 Solr의 핵심 서비스와의 모든 상호 작용은 HTTP 요청으로 수행됩니다. 쿼리 폼을 채울 때 HTTP GET 요청이 생성되어 Solr로 전송됩니다. 표 2.1에 표시된 폼 필드 이름은 HTTP GET 요청에서 Solr에 전달 된 매개 변수에 해당합니다. Listing 2.1에서는 그림 2.6에서 설명한 쿼리를 실행할 때 Solr에 전송 된 HTTP GET 요청을 보여 줍니다. 요청에는 매개 변수 사이에 줄 바꿈이 포함되지 않습니다. 이 매개 변수는 별도의 매개 변수를 더 쉽게 볼 수 있도록 여기에 포함되었습니다.
 
-![](Desktop/chap2_6.png)
+![](https://github.com/YonghoChoi/develope-note/raw/master/images/solr_in_action/chap2_6.png)
 
 
 
@@ -192,7 +192,7 @@ post.jar 파일은 HTTP POST를 사용하여 XML 문서를 Solr에 보냅니다.
 
 
 
-![](Desktop/chap2_7.png)
+![](https://github.com/YonghoChoi/develope-note/raw/master/images/solr_in_action/chap2_7.png)
 
 ```
 더 많은 예제 쿼리를 찾고 계십니까?
