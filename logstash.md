@@ -250,23 +250,14 @@ output {  # 테스트를 위해 콘솔 출력
 * 출력 결과
 ```
 {
-           "data" => {
-        "result" => "SUCCESS",
-          "data" => []
-    },
           "level" => "DEBUG",
-        "message" => "{\"uid\":5205965753355919142,\"type\":\"R\",\"packet\":\"ItemInven\",\"data\":{\"result\":\"SUCCESS\",\"data\":[]},\"elapsedTime\":15}",
            "type" => "R",
-         "packet" => "ItemInven",
-            "uid" => 5205965753355919142,
-     "@timestamp" => 2017-02-01T07:36:38.551Z,
-       "HOSTNAME" => "yongho-PC",
-           "port" => 1339,
-    "thread_name" => "Thread-0",
+         "packet" => "BuyShopCharacter",
+         "result" => "WARN_INVALID_SHOP_INDEX",
+            "uid" => "5436796560109311205",
+     "@timestamp" => 2017-02-01T08:14:53.365Z,
     "level_value" => 10000,
-       "@version" => 1,
            "host" => "192.168.0.29",
-    "logger_name" => "Dummy",
-    "elapsedTime" => 15
+    "elapsedTime" => "4"
 }
 ```
