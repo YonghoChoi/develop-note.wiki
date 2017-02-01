@@ -191,22 +191,6 @@ output {
 
 ## logback을 사용하여 logstash로 로그 전송
 
-* logstash.conf 설정
-```
-input {  # input은 서버로부터 log를 전달받음.(5000 포트로 리스닝)
-  tcp {
-    port => 5000
-    codec => json
-  }
-}
-
-output {
-  stdout{  # 테스트용으로 콘솔 출력
-    codec => rubydebug
-  }
-}
-```
-
 * build.gradle 의존성 추가
 ```
 compile 'net.logstash.logback:logstash-logback-encoder:4.8'
@@ -217,14 +201,8 @@ compile 'net.logstash.logback:logstash-logback-encoder:4.8'
 <appender name="LogstashAppender" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
     <remoteHost>127.0.0.1</remoteHost>
     <port>5000</port>
-
-    <!-- encoder is required -->
-    <encoder class="net.logstash.logback.encoder.LogstashEncoder" />
 </appender>
 
-<logger name="LOGSTASH" level="info" additivity="false">
-    <appender-ref ref="LogstashAppender"/>
-</logger>
 <root level="debug">
     <appender-ref ref="STDOUT"/>
     <appender-ref ref="DEBUG"/>
@@ -233,7 +211,56 @@ compile 'net.logstash.logback:logstash-logback-encoder:4.8'
 </root>
 ```
 
-* 서버 코드 상의 Logger 초기화 부분 수정
+* logstash.conf 설정
 ```
-public final static Logger l = (Logger)LoggerFactory.getLogger("LOGSTASH");
+input {  # 서버와 클라이언트에서 각각 로그를 보낼 수 있도록 2개의 port로 리스닝한다.
+  tcp {
+    port => 5000
+    codec => "json"
+    mode => "server"
+  }
+  tcp {
+    port => 5001
+    codec => "json"
+    mode => "server"
+  }
+}
+
+# logback을 통해 전달되는 로그를 파싱하게 되면 message 부분에 실제 로그가 담기게 되는데 
+# 기본적으로 json 형식으로 남기도록 하였으므로 message 부분을 json으로 파싱한다.
+filter {
+  json {
+    source => "message"
+  }
+}
+
+output {  # 테스트를 위해 콘솔 출력
+  stdout{
+    codec => rubydebug
+  }
+}
+```
+
+* 출력 결과
+```
+{
+           "data" => {
+        "result" => "SUCCESS",
+          "data" => []
+    },
+          "level" => "DEBUG",
+        "message" => "{\"uid\":5205965753355919142,\"type\":\"R\",\"packet\":\"ItemInven\",\"data\":{\"result\":\"SUCCESS\",\"data\":[]},\"elapsedTime\":15}",
+           "type" => "R",
+         "packet" => "ItemInven",
+            "uid" => 5205965753355919142,
+     "@timestamp" => 2017-02-01T07:36:38.551Z,
+       "HOSTNAME" => "yongho-PC",
+           "port" => 1339,
+    "thread_name" => "Thread-0",
+    "level_value" => 10000,
+       "@version" => 1,
+           "host" => "192.168.0.29",
+    "logger_name" => "Dummy",
+    "elapsedTime" => 15
+}
 ```
