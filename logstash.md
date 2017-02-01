@@ -250,6 +250,7 @@ output {  # 테스트를 위해 콘솔 출력
 }
 ```
 grok의 패턴은 서버에서 로그를 남기는 방식과 동일하게 맞춘 것이다. 즉, 서버에서는 공백을 구분자로 하여 uid, type packet, .. 순으로 로그를 남겼다.
+grok 패턴에서 사용할 수 있는 패턴 타입은 [여기](https://github.com/logstash-plugins/logstash-patterns-core/blob/master/patterns/grok-patterns)를 참조.
 
 * 출력 결과
 ```
