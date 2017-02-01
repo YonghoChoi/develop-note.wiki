@@ -226,17 +226,20 @@ input {  # 서버와 클라이언트에서 각각 로그를 보낼 수 있도록
   }
 }
 
-# logback을 통해 전달되는 로그를 파싱하게 되면 message 부분에 실제 로그가 담기게 되는데 
-# 각 의미별로 key-value 형태로 추출한다.
-# grok 사용법은 https://www.elastic.co/guide/en/logstash/current/plugins-filters-grok.html 참조
-grok {
-  match => { "message" => "%{NUMBER:uid} %{WORD:type} %{WORD:packet} %{NUMBER:elapsedTime} %{GREEDYDATA:data}" }
-}
-
-# grok으로 추출한 data 부분은 json 형태로 파싱
 filter {
+  # logback을 통해 전달되는 로그를 파싱하게 되면 message 부분에 실제 로그가 담기게 되는데 
+  # 각 의미별로 key-value 형태로 추출한다.
+  # grok 사용법은 https://www.elastic.co/guide/en/logstash/current/plugins-filters-grok.html 참조
+  grok {
+    match => { "message" => "%{NUMBER:uid} %{WORD:type} %{WORD:packet} %{NUMBER:elapsedTime} %{GREEDYDATA:data}" }
+  }
+  # grok으로 추출한 data 부분은 json 형태로 파싱
   json {
     source => "data"
+  }
+  # 불필요한 필드 제외
+  mutate {
+    remove_field => [ "data", "message", "HOSTNAME", "port", "thread_name", "@version", "logger_name" ]
   }
 }
 
