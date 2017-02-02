@@ -266,3 +266,58 @@ grok 패턴에서 사용할 수 있는 패턴 타입은 [여기](https://github.
     "elapsedTime" => "4"
 }
 ```
+
+## Grok
+
+grok의 패턴 문법은 %{SYNTAX : SEMANTIC}이다. 
+
+* SYNTAX : 텍스트와 일치하는 패턴의 이름.
+  * 예를 들면, 3.44는 NUMBER 패턴과 일치하고 55.3.244.1은 IP 패턴과 일치한다.
+* SEMANTIC : 일치시킬 텍스트에 사용자가 부여한 식별자.
+  * 예를 들면, 3.44는 일정 기간이 될 수 있으므로 간단하게 기간으로 지정할 수 있고, 문자열 55.3.244.1은 요청하는 클라이언트를 식별하도록 할 수 있다.
+
+위에서 설명한 예의 gork 필터는 아래와 같다.
+
+```
+%{NUMBER:duration} %{IP:client}
+```
+
+
+
+**예제** : 가상의 http 요청 로그와 같은 샘플 로그에서 유용한 필드를 추출할 수 있다.
+
+```
+55.3.244.1 GET /index.html 15824 0.043
+```
+
+패턴은 다음과 같다.
+
+```
+%{IP:client} %{WORD:method} %{URIPATHPARAM:request} %{NUMBER:bytes} %{NUMBER:duration}
+```
+
+
+
+조금 더 실질적인 예제로 아래와 같이 파일로부터 로그를 읽는 경우를 들 수 있다.
+
+```
+input {
+  file {
+    path => "/var/log/http.log"
+  }
+}
+filter {
+  grok {
+    match => { "message" => "%{IP:client} %{WORD:method} %{URIPATHPARAM:request} %{NUMBER:bytes} %{NUMBER:duration}" }
+  }
+}
+```
+
+grok 필터를 수행하고 나면 아래와 같이 필드가 추출된다.
+
+* client: 55.3.244.1
+* method: GET
+* request: /index.html
+* bytes: 15824
+* duration: 0.043
+
