@@ -346,3 +346,19 @@ grok 필터를 수행하고 나면 아래와 같이 필드가 추출된다.
 * bytes: 15824
 * duration: 0.043
 
+### 매핑 설정
+
+```
+PUT hive
+{
+  "mappings": {
+    "*": {
+      "properties": {
+        "uid": {
+          "type": "long"
+        }
+      }
+    }
+  }
+}
+```
