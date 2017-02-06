@@ -298,17 +298,42 @@ grok의 패턴 문법은 %{SYNTAX : SEMANTIC}이다.
 
 
 
-조금 더 실질적인 예제로 아래와 같이 파일로부터 로그를 읽는 경우를 들 수 있다.
+조금 더 실질적인 예제를 위해 아래와 같이 파일로부터 로그를 읽고 결과를 elasticsearch로 전송하도록 설정한다.
 
 ```
 input {
-  file {
-    path => "/var/log/http.log"
+  tcp {
+    port => 5000
+    codec => "json"
+    mode => "server"
+  }
+  tcp {
+    port => 5001
+    codec => "json"
+    mode => "server"
   }
 }
+
 filter {
   grok {
-    match => { "message" => "%{IP:client} %{WORD:method} %{URIPATHPARAM:request} %{NUMBER:bytes} %{NUMBER:duration}" }
+    match => { "message" => "%{NUMBER:uid} %{WORD:packetType} %{WORD:packet} %{NUMBER:elapsedTime} %{GREEDYDATA:data}" }
+  }
+  json {
+    source => "data"
+  }
+  mutate {
+    remove_field => [ "data", "message", "HOSTNAME", "port", "thread_name", "@version", "logger_name" ]
+  }
+}
+
+output {
+  stdout {
+    codec => rubydebug
+  }
+  elasticsearch {
+    hosts => ["192.168.0.201:9200"]
+    index => "hive"
+    document_type => "%{packet}"
   }
 }
 ```
