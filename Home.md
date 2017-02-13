@@ -24,6 +24,7 @@
 * [[MariaDB]]
 * [[Mysql Command]]
 * [[mariadb 설정]]
+* [[MySQL 튜닝]]
 
 ## 번역
 
