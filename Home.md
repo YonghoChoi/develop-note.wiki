@@ -30,6 +30,10 @@
 
 * [[redis 설정]]
 
+### Linux
+
+* [[Shell Script]]
+
 ## 번역
 
 * [[(번역) Solr in Action]]
