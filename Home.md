@@ -26,6 +26,10 @@
 * [[mariadb 설정]]
 * [[MySQL 튜닝]]
 
+### Redis
+
+* [[redis 설정]]
+
 ## 번역
 
 * [[(번역) Solr in Action]]
