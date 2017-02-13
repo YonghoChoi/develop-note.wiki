@@ -1,1 +1,35 @@
+## 개발 노트
+
+### Docker
+
+* [[hive에서의 docker 적용 사례]]
+* [[Container 실행]]
+
+### ELK
+
+* [[ElasticSearch]]
+* [[logstash]]
+* [[Kibana]]
+
+### Java
+
+* [[Generics]]
+* [[Logback 설정]]
+
+### Database
+
+* [[MariaDB]]
+* [[Mysql Command]]
+
+## 번역
+
+* [[(번역) Solr in Action]]
+* [[(번역) 라이엇 게임즈의 온라인 서비스 사례]]
+
+## 서평
+
+* [[(서평) Oracle levelup]]
+
+## Etc
+
 * [[Github 커밋 규칙]]
