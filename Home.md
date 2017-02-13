@@ -23,6 +23,7 @@
 
 * [[MariaDB]]
 * [[Mysql Command]]
+* [[mariadb 설정]]
 
 ## 번역
 
