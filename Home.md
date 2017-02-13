@@ -38,6 +38,10 @@
 
 * [[Shell Script]]
 
+### Lucene
+
+* [[String intern 메소드]]
+
 ## 번역
 
 * [[(번역) Solr in Action]]
