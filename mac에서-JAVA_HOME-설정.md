@@ -1,0 +1,2 @@
+mac에서는 linux 버전의 jdk를 사용할 수 없다. 오라클 홈페이지에서 jdk1.x.tar.gz 파일을 받아 압축을 해제하고 사용하려고 하면 `Unable to launch` 오류가 발생한다. JAVA_HOME 설정이 제대로 안되어 있다면 `/Library/Java/JavaVirtualMachines/jdk1.x.jdk/Contents/Home`으로 지정한다.
+* 참고 : http://stackoverflow.com/questions/20794751/class-javalaunchhelper-is-implemented-in-both-one-of-the-two-will-be-used-whic
