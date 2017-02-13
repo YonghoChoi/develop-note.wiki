@@ -36,3 +36,4 @@
 ## Etc
 
 * [[Github 커밋 규칙]]
+* [[mac에서 JAVA_HOME 설정]]
