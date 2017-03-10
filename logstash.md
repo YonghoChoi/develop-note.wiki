@@ -49,7 +49,86 @@ $ ./filebeat -e -c filebeat.yml
   ```
   filebeat -c filebeat.yml -e -d "*"
   ```
-
+* Filebeat는 거의 실시간으로 새 로그 행을 읽을 수 있도록 파일 끝에 도달하면 파일 핸들러를 열어 두기 때문에 Filebeat에서 많은 수의 파일을 수집하는 경우 열려있는 파일 수가 문제가 될 수 있다.
+  * registry_file에 각 파일의 상태를 유지한다. 이 파일 상태는 Filebeat가 다시 시작될 때 이전 위치에서 파일 읽기를 계속하는 데 사용되는데 많은 수의 새 파일이 생성되면 레지스트리 파일이 너무 커질 수 있다. 레지스트리 파일의 크기를 줄이기 위해 clean_removed와 clean_inactive라는 두 가지 구성 옵션을 사용.
+  * registry 위치는 /var/lib/filebeat/registry
+  * registry의 정보는 아래와 같다.
+  ```
+  {
+  "/home/hive/out.txt": {
+    "source": "/home/hive/out.txt",
+    "offset": 455871447,
+    "FileStateOS": {
+      "inode": 58984638,
+      "device": 2050
+    }
+  },
+  "/var/log/alternatives.log": {
+    "source": "/var/log/alternatives.log",
+    "offset": 564,
+    "FileStateOS": {
+      "inode": 183238936,
+      "device": 2050
+    }
+  },
+  "/var/log/auth.log": {
+    "source": "/var/log/auth.log",
+    "offset": 247149,
+    "FileStateOS": {
+      "inode": 183246197,
+      "device": 2050
+    }
+  },
+  "/var/log/boot.log": {
+    "source": "/var/log/boot.log",
+    "offset": 3431,
+    "FileStateOS": {
+      "inode": 183238696,
+      "device": 2050
+    }
+  },
+  "/var/log/dpkg.log": {
+    "source": "/var/log/dpkg.log",
+    "offset": 20465,
+    "FileStateOS": {
+      "inode": 183238885,
+      "device": 2050
+    }
+  },
+  "/var/log/fontconfig.log": {
+    "source": "/var/log/fontconfig.log",
+    "offset": 1521,
+    "FileStateOS": {
+      "inode": 183241893,
+      "device": 2050
+    }
+  },
+  "/var/log/kern.log": {
+    "source": "/var/log/kern.log",
+    "offset": 6505,
+    "FileStateOS": {
+      "inode": 183240875,
+      "device": 2050
+    }
+  },
+  "/var/log/mail.log": {
+    "source": "/var/log/mail.log",
+    "offset": 75167,
+    "FileStateOS": {
+      "inode": 183246196,
+      "device": 2050
+    }
+  },
+  "/var/log/ufw.log": {
+    "source": "/var/log/ufw.log",
+    "offset": 0,
+    "FileStateOS": {
+      "inode": 183240877,
+      "device": 2050
+    }
+  }
+}
+  ```
 
 ## logstash로의 input/output
 
