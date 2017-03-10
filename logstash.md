@@ -43,7 +43,7 @@ $ ./filebeat -e -c filebeat.yml
 
 ### filebeat in depth
 
-* filebeat는 inode 값을 기반으로 하기 때문에 inode가 변경되면 새로운 파일로 인식
+* filebeat는 inode를 저장하여 파일을 식별하기 때문에 inode를 변경하면 파일이 이미 처리되었는지 여부를 알기가 어렵다.
 * filebeat를 사용하여 파일을 전송하면 내부적으로 offset 정보를 저장하고 있기 때문에 중간에 crash가 나더라도 이어서 전송이 가능.
   * 디버그 모드로 수행할 경우 offset 확인 가능
   ```
