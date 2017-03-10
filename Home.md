@@ -17,6 +17,7 @@
 * [[ElasticSearch]]
 * [[logstash]]
 * [[Kibana]]
+* [[Filebeats]]
 
 ### Java
 
