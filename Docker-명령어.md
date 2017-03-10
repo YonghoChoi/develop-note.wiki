@@ -7,3 +7,8 @@ $ docker rmi --force $(docker images | awk '$1 ~ /문자열/ { print $3 }')
 ```shell
 $ apt-get -o Debug::pkgAcquire::Auth=true update
 ```
+
+* 해당 컨테이너의 log 파일 위치 확인
+```shell
+$ docker inspect --format='{{.LogPath}}' $INSTANCE_ID
+```
