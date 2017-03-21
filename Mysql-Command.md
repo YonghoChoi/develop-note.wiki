@@ -38,3 +38,10 @@ show create database mydb;
 ```sql
 show create table mytable;
 ```
+
+## 모니터링
+
+* 열려있는 테이블 확인
+```sql
+show open tables where In_Use > 0;
+```
