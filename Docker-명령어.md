@@ -12,3 +12,9 @@ $ apt-get -o Debug::pkgAcquire::Auth=true update
 ```shell
 $ docker inspect --format='{{.LogPath}}' $INSTANCE_ID
 ```
+
+* 컨테이너 정보 중 필요한 정보만 추출
+  * jq 패키지가 설치되어 있어야 함. (apt-get install jq)
+```
+docker inspect -f "{{json .Mounts}}" <컨테이너명> | jq .
+```
