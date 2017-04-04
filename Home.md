@@ -11,6 +11,7 @@
 * [[Windows 10에서 docker 사용]]
 * [[windows에서 cmder로 docker 실행]]
 * [[시간 동기화]]
+* [[docker container에서 sudo 사용하기]]
 
 ### ELK
 
